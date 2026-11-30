@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<link rel="manifest" href="manifest.json">
+<meta name="description" content="سيف الرمال | لعبة أدوار عربية — مشروع عربي في المتصفح (لعبة متصفح 2D / تفاعلية)">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1b1410">
 <title>سيف الرمال | لعبة أدوار عربية</title>
@@ -470,9 +472,9 @@ function talk(npc,text){
  if(npc.role==='shop'||npc.role==='captain'||npc.role==='commander')opts.push(`<button onclick="A('sleep')">🛏️ نام لحد الصباح (15 ذهب)</button>`);
  opts.push(`<button onclick="A('rumor')">🗣️ أخبار وإشاعات</button>`);
  opts.push(`<button onclick="closeModal()">👋 وداعاً</button>`);
- openModal(`<div class="who"><img class="em" src="${spriteURL('p',npc.id,80)}" width="56" height="56"><div><b>${npc.n}</b><small>${LOC_NAME[npc.poi]}</small></div></div><div class="say">${esc(intro)}</div><div class="opts">${opts.join('')}</div>`)}
+ openModal(`<div class="who"><img class="em" src="${spriteURL('p',npc.id,80)}" width="56" height="56" alt=""><div><b>${npc.n}</b><small>${LOC_NAME[npc.poi]}</small></div></div><div class="say">${esc(intro)}</div><div class="opts">${opts.join('')}</div>`)}
 function dlgSay(text,extraBtns){const npc=DLG.npc;
- openModal(`<div class="who"><img class="em" src="${spriteURL('p',npc.id,80)}" width="56" height="56"><div><b>${npc.n}</b></div></div><div class="say">${esc(text)}</div><div class="opts">${extraBtns||''}<button onclick="talk(DLG.npc)">⬅️ رجوع</button><button onclick="closeModal()">👋 وداعاً</button></div>`)}
+ openModal(`<div class="who"><img class="em" src="${spriteURL('p',npc.id,80)}" width="56" height="56" alt=""><div><b>${npc.n}</b></div></div><div class="say">${esc(text)}</div><div class="opts">${extraBtns||''}<button onclick="talk(DLG.npc)">⬅️ رجوع</button><button onclick="closeModal()">👋 وداعاً</button></div>`)}
 const ACT={
  offer(id){const q=qdef(id);dlgSay(q.intro+'\n\n🎁 المكافأة: '+rewardText(q.rew),`<button onclick="A('accept','${id}')">✔️ أقبل المهمة</button>`)},
  accept(id){acceptQuest(qdef(id));dlgSay('تمام، ربنا معاك. اتحرك وارجعلي.')},
@@ -816,8 +818,8 @@ function renderBattle(hitE,hitP){
  const s=stats(),c=CLASSES[S.cls],en=B.en;
  const sk=c.sk.filter(k=>k.lv<=S.lvl).map((k,i)=>`<button ${S.mp<k.mp||B.busy?'disabled':''} onclick="bAct('sk',${c.sk.indexOf(k)})">✨ ${k.n} (${k.mp})</button>`).join('');
  const pots=['p1','p2','p3','m1'].filter(id=>inv(id)).map(id=>`<button ${B.busy?'disabled':''} onclick="bAct('item','${id}')">${item(id).e} ${item(id).n.replace('مشروب ','')} ×${inv(id)}</button>`).join('');
- openModal(`<div id="bt"><div class="fighter ${hitP?'hit':''}"><img class="em" src="${spriteURL('p',S.cls,128)}"><b>${esc(S.name)}</b> <span class="small">م${S.lvl}</span><div class="hpbar"><i style="width:${Math.max(0,S.hp/s.maxHp*100)}%;background:#d9433a"></i></div><div class="hpbar" style="height:8px"><i style="width:${S.mp/s.maxMp*100}%;background:#3a7bd9"></i></div><span class="small">${Math.ceil(S.hp)}/${s.maxHp} · طاقة ${Math.floor(S.mp)}</span></div>
- <div class="fighter ${hitE?'hit':''}"><img class="em" src="${spriteURL('mon',en.id,128)}"><b>${en.n}</b> <span class="small">م${en.lvl}</span><div class="hpbar"><i style="width:${Math.max(0,en.hp/B.max*100)}%;background:#c9a02a"></i></div><span class="small">${Math.max(0,en.hp)}/${B.max}${B.poison?' ☠️':''}${B.stun?' 💫':''}</span></div></div>
+ openModal(`<div id="bt"><div class="fighter ${hitP?'hit':''}"><img class="em" src="${spriteURL('p',S.cls,128)}" alt=""><b>${esc(S.name)}</b> <span class="small">م${S.lvl}</span><div class="hpbar"><i style="width:${Math.max(0,S.hp/s.maxHp*100)}%;background:#d9433a"></i></div><div class="hpbar" style="height:8px"><i style="width:${S.mp/s.maxMp*100}%;background:#3a7bd9"></i></div><span class="small">${Math.ceil(S.hp)}/${s.maxHp} · طاقة ${Math.floor(S.mp)}</span></div>
+ <div class="fighter ${hitE?'hit':''}"><img class="em" src="${spriteURL('mon',en.id,128)}" alt=""><b>${en.n}</b> <span class="small">م${en.lvl}</span><div class="hpbar"><i style="width:${Math.max(0,en.hp/B.max*100)}%;background:#c9a02a"></i></div><span class="small">${Math.max(0,en.hp)}/${B.max}${B.poison?' ☠️':''}${B.stun?' 💫':''}</span></div></div>
  <div id="log">${B.log.slice(-6).map(l=>'<div>'+esc(l)+'</div>').join('')}</div>
  <div class="cols"><button ${B.busy?'disabled':''} onclick="bAct('atk')">⚔️ هجوم</button><button ${B.busy?'disabled':''} onclick="bAct('def')">🛡️ دفاع</button>${sk}<button ${B.busy||en.boss?'disabled':''} onclick="bAct('flee')">🏃 هرب</button></div>${pots?'<div class="cols" style="margin-top:7px">'+pots+'</div>':''}`);
  const l=$('log');if(l)l.scrollTop=1e5}
@@ -1052,4 +1054,16 @@ function startMusic(){if(musicOn)return;musicOn=true;setMute(MUTE);
   if(Math.random()<(night?.5:.7)){const deg=HIJ[Math.floor(Math.random()*HIJ.length)];note(base*Math.pow(2,deg/12)*(Math.random()<.3?2:1),1.2,.035,night?'sine':'triangle')}},420)}
 boot();
 window.addEventListener('beforeunload',save);
-</script></body></html>
+</script><!-- muse-fix: localStorage export/import -->
+<div style="margin:12px;text-align:center">
+ <button onclick="museExportLS()">تصدير البيانات</button>
+ <label style="cursor:pointer">استيراد <input type="file" accept=".json" style="display:none" onchange="museImportLS(this)"></label>
+</div>
+<script>
+function museExportLS(){var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);d[k]=localStorage.getItem(k);}var b=new Blob([JSON.stringify(d)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup.json';a.click();}
+function museImportLS(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);Object.keys(d).forEach(function(k){localStorage.setItem(k,d[k]);});location.reload();}catch(e){alert('ملف غير صالح');}};r.readAsText(f);}
+</script>
+<script>
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(function(){}); }
+</script>
+</body></html>
