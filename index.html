@@ -884,7 +884,8 @@ function endBattle(){B.over=true;closeModal();graceUntil=performance.now()+3000;
 // ===== loop =====
 const cv=$('c'),ctx=cv.getContext('2d');
 let TS=40,VW=0,VH=0,DPR=1;
-function resize(){DPR=Math.min(2,window.devicePixelRatio||1);VW=innerWidth;VH=innerHeight;cv.width=VW*DPR;cv.height=VH*DPR;TS=Math.max(30,Math.min(52,Math.floor(Math.min(VW,VH)/9.5)))}
+let AQCAP=2,AQL=0,AQC=3,AQACC=0,AQFR=0;
+function resize(){DPR=Math.min(2,window.devicePixelRatio||1,AQCAP);VW=innerWidth;VH=innerHeight;cv.width=VW*DPR;cv.height=VH*DPR;TS=Math.max(30,Math.min(52,Math.floor(Math.min(VW,VH)/9.5)))}
 addEventListener('resize',resize);
 const keys={};let joy={x:0,y:0,on:false,id:null,ox:0,oy:0};
 addEventListener('keydown',e=>{if(!S)return;keys[e.code]=1;if(MODAL)return;if(e.code==='KeyE'||e.code==='Space')interact();if(e.code==='KeyI')invUI();if(e.code==='KeyJ')questUI();if(e.code==='KeyM')mapUI()});
@@ -1032,7 +1033,7 @@ function draw(t){
 function npcMark(n){for(const q of QUESTS){if(q.turn===n.id){const st=questStatus(q);if(st==='ready'||(st==='active'&&q.obj.t==='talk'))return'❓'}}
  for(const q of QUESTS){if(q.giver===n.id&&questStatus(q)==='new'&&(!q.pre||(S.q[q.pre]&&S.q[q.pre].s==='done')))return'❗'}return''}
 let last=0;
-function frame(t){const dt=Math.min(.06,(t-last)/1000||0);last=t;try{update(dt);draw(t)}catch(e){console.error(e);window.__err=String(e&&e.stack||e)}requestAnimationFrame(frame)}
+function frame(t){const _raw=(t-last)/1000||0;const dt=Math.min(.06,_raw);last=t;AQFR++;AQACC+=Math.min(.2,_raw);AQC-=_raw;if(AQC<=0&&AQACC>=0.9){const avg=AQACC/AQFR;AQFR=0;AQACC=0;if(avg>0.045&&AQCAP>1){AQCAP=[2,1.5,1.25,1][++AQL]||1;resize();AQC=3;}else if(avg<0.02&&AQL>0){AQCAP=[2,1.5,1.25,1][--AQL];resize();AQC=3;}}try{update(dt);draw(t)}catch(e){console.error(e);window.__err=String(e&&e.stack||e)}requestAnimationFrame(frame)}
 // ===== title / start =====
 function hasSave(){try{return!!localStorage.getItem(SAVEKEY)}catch(e){return false}}
 let pickCls='warrior';
@@ -1082,4 +1083,5 @@ if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').
   </ul>
 </div>
 <script src="./install.js" defer></script>
+<script src="./perf.js" defer></script>
 </body></html>
