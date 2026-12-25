@@ -1,6 +1,6 @@
 // مسودة service worker محلية — دورة تطوير ثانية في حلقة 2026-11-30_0429 (مشتقة من قائمة ملفات المصدر الحقيقي، لم تُختبر بالتشغيل)
 // المشروع: sand-sword-rpg | الكاش: sand-sword-rpg-v2 | CORE من لقطة المصدر الحقيقي (sources/sand-sword-rpg/) فقط
-const CACHE = 'sand-sword-rpg-v6';
+const CACHE = 'sand-sword-rpg-v7-visual';
 const PREFIX = 'sand-sword-rpg-';
 function isOwnCache(k) { return k.startsWith(PREFIX) && k !== CACHE; }
 const CORE = ['./', './index.html'];
